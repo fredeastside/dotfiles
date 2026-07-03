@@ -25,6 +25,10 @@ keymap.set({ 'n', 'v' }, '<leader>yl', function()
   if s > e then s, e = e, s end
   local ref = s == e and (path .. ':' .. s) or (path .. ':' .. s .. '-' .. e)
   vim.fn.setreg('+', ref)
+  -- Clear the visual selection after yanking
+  if vim.fn.mode():match '[vV\22]' then
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<Esc>', true, false, true), 'n', false)
+  end
 end, { desc = '[Y]ank file:[l]ine' })
 
 -- window management
