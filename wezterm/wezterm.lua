@@ -93,10 +93,31 @@ config.window_padding = { left = "0.5cell", right = "0.5cell", top = "1cell", bo
 --config.window_background_opacity = 0.75
 --config.macos_window_background_blur = 10
 wezterm.on("gui-startup", function(cmd)
-	local active = wezterm.gui.screens().active
 	local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
-	window:gui_window():set_position(active.x, active.y)
-	window:gui_window():set_inner_size(active.width, active.height)
+	-- Maximize to the current screen's usable area. The previous approach used
+	-- set_position + set_inner_size(screen.width, screen.height), which sizes the
+	-- *content* area to the full screen (titlebar then pushed off the top, buttons
+	-- unreachable) and on Retina applied pixel dims as points, making the window
+	-- oversized; it also pinned the window to whichever monitor was active at
+	-- launch, leaving it off-screen after switching to the laptop display.
+	window:gui_window():maximize()
+
+	-- TEMP DEBUG: log the real screen geometry, window dpi, and post-maximize
+	-- window dimensions so we can determine the correct unit/scale for sizing.
+	pcall(function()
+		local gui = window:gui_window()
+		local screen = wezterm.gui.screens().active
+		local dims = gui:get_dimensions()
+		local f = io.open(wezterm.home_dir .. "/.local/share/wezterm/startup-size.log", "a")
+		if f then
+			f:write(string.format(
+				"screen name=%s w=%d h=%d x=%d y=%d | win pixel_w=%s pixel_h=%s dpi=%s\n",
+				tostring(screen.name), screen.width, screen.height, screen.x, screen.y,
+				tostring(dims and dims.pixel_width), tostring(dims and dims.pixel_height),
+				tostring(dims and dims.dpi)))
+			f:close()
+		end
+	end)
 
 	local ok, state = pcall(resurrect.state_manager.load_state, "default", "workspace")
 	if ok and state then
