@@ -68,8 +68,8 @@ config.font = wezterm.font("IosevkaTerm Nerd Font", {
 -- config.font = wezterm.font("Monaspace Argon Light")
 -- config.font = wezterm.font("FiraCode Nerd Font Mono")
 --config.font = wezterm.font("SF-Mono-Nerd-Font")
-config.font_size = 24.0
-config.line_height = 1.2
+config.font_size = 18.0
+config.line_height = 1.0
 
 config.front_end = "WebGpu"
 config.scrollback_lines = 10000
