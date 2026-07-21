@@ -11,7 +11,7 @@ resurrect.state_manager.change_state_save_dir(wezterm.home_dir .. "/.local/share
 
 --config.color_scheme = "tokyonight_night"
 --config.color_scheme = 'Kanagawa Dragon (Gogh)'
-config.color_scheme = 'Kanagawa (Gogh)'
+config.color_scheme = "Kanagawa (Gogh)"
 
 local function tab_label(_, tab)
 	if tab.tab_title and #tab.tab_title > 0 then
@@ -61,23 +61,23 @@ wezterm.on("update-status", function(window, pane)
 end)
 -- You can specify some parameters to influence the font selection;
 -- for example, this selects a Bold, Italic font variant.
-config.font = wezterm.font("0xProto Nerd Font", {
+config.font = wezterm.font("Iosevka Nerd Font", {
 	-- harfbuzz_features = { "calt=0", "clig=0", "liga=0" }, -- uncomment to disable ligatures
 })
 -- config.font = wezterm.font("Hurmit Nerd Font")
 -- config.font = wezterm.font("Monaspace Argon Light")
 -- config.font = wezterm.font("FiraCode Nerd Font Mono")
 --config.font = wezterm.font("SF-Mono-Nerd-Font")
-config.font_size = 19.0
+config.font_size = 22.0
 config.line_height = 1.2
 
 config.front_end = "WebGpu"
 config.scrollback_lines = 10000
 config.audible_bell = "Disabled"
 config.inactive_pane_hsb = {
-    -- hue = 0.5,
-    saturation = 0.5,
-    brightness = 0.5,
+	-- hue = 0.5,
+	saturation = 0.5,
+	brightness = 0.5,
 }
 
 -- tab bar
@@ -110,11 +110,19 @@ wezterm.on("gui-startup", function(cmd)
 		local dims = gui:get_dimensions()
 		local f = io.open(wezterm.home_dir .. "/.local/share/wezterm/startup-size.log", "a")
 		if f then
-			f:write(string.format(
-				"screen name=%s w=%d h=%d x=%d y=%d | win pixel_w=%s pixel_h=%s dpi=%s\n",
-				tostring(screen.name), screen.width, screen.height, screen.x, screen.y,
-				tostring(dims and dims.pixel_width), tostring(dims and dims.pixel_height),
-				tostring(dims and dims.dpi)))
+			f:write(
+				string.format(
+					"screen name=%s w=%d h=%d x=%d y=%d | win pixel_w=%s pixel_h=%s dpi=%s\n",
+					tostring(screen.name),
+					screen.width,
+					screen.height,
+					screen.x,
+					screen.y,
+					tostring(dims and dims.pixel_width),
+					tostring(dims and dims.pixel_height),
+					tostring(dims and dims.dpi)
+				)
+			)
 			f:close()
 		end
 	end)
@@ -140,86 +148,90 @@ config.keys = {
 	{ key = "d", mods = "CMD", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
 	{ key = "k", mods = "CMD", action = act.ClearScrollback("ScrollbackAndViewport") },
 	{ key = "p", mods = "CMD|SHIFT", action = act.ActivateCommandPalette },
-	{ key = ",", mods = "CMD", action = act.SpawnCommandInNewTab({ cwd = wezterm.home_dir, args = { "vim", wezterm.config_file } }) },
+	{
+		key = ",",
+		mods = "CMD",
+		action = act.SpawnCommandInNewTab({ cwd = wezterm.home_dir, args = { "vim", wezterm.config_file } }),
+	},
 	-- NOTE: CTRL+hjkl (move) and META+hjkl (resize) are registered by
 	-- smart_splits.apply_to_config below; they hand off to Neovim splits when nvim is focused.
 	{
-    key = 'r',
-    mods = 'CTRL|SHIFT',
-    action = act.PromptInputLine {
-      description = 'Enter new name for tab',
-      action = wezterm.action_callback(function(window, pane, line)
-        if line then
-          window:active_tab():set_title(line)
-        end
-      end),
-    },
-  },
-  {
-    -- Fuzzy-search open tabs by title, then jump to the match.
-    key = 'l',
-    mods = 'CMD',
-    action = wezterm.action_callback(function(window, pane)
-      local tabs = window:mux_window():tabs()
-      local choices = {}
-      for i, tab in ipairs(tabs) do
-        local title = tab:get_title()
-        if not title or #title == 0 then
-          title = tab:active_pane():get_title()
-        end
-        table.insert(choices, {
-          id = tostring(i), -- 1-based index into `tabs`
-          label = string.format('%d: %s', i, title),
-        })
-      end
-      window:perform_action(
-        act.InputSelector({
-          title = 'Search tabs',
-          fuzzy = true,
-          choices = choices,
-          -- Activate the mux tab object directly. Performing ActivateTab here
-          -- races with the InputSelector overlay teardown (which refocuses the
-          -- original tab), so the selection would not stick.
-          action = wezterm.action_callback(function(win, p, id)
-            if id then
-              tabs[tonumber(id)]:activate()
-            end
-          end),
-        }),
-        pane
-      )
-    end),
-  },
-  {
-    key = 's',
-    mods = 'CMD|SHIFT',
-    action = wezterm.action_callback(function(win, pane)
-      resurrect.state_manager.save_state(resurrect.workspace_state.get_workspace_state())
-    end),
-  },
-  {
-    key = 'o',
-    mods = 'CMD|SHIFT',
-    action = wezterm.action_callback(function(win, pane)
-      resurrect.fuzzy_loader.fuzzy_load(win, pane, function(id, label)
-        local type = string.match(id, "^([^/]+)")
-        id = string.match(id, "([^/]+)$"):gsub("%..+$", "")
-        if type == "workspace" then
-          local state = resurrect.state_manager.load_state(id, "workspace")
-          resurrect.workspace_state.restore_workspace(state, { relative = true, restore_text = true })
-        end
-      end)
-    end),
-  },
-  {
-    key = 'x',
-    mods = 'CMD|SHIFT',
-    action = wezterm.action_callback(function(win, pane)
-      resurrect.fuzzy_loader.fuzzy_load(win, pane, function(id)
-        resurrect.state_manager.delete_state(id)
-      end, { title = "Delete State" })
-    end),
-  },
+		key = "r",
+		mods = "CTRL|SHIFT",
+		action = act.PromptInputLine({
+			description = "Enter new name for tab",
+			action = wezterm.action_callback(function(window, pane, line)
+				if line then
+					window:active_tab():set_title(line)
+				end
+			end),
+		}),
+	},
+	{
+		-- Fuzzy-search open tabs by title, then jump to the match.
+		key = "l",
+		mods = "CMD",
+		action = wezterm.action_callback(function(window, pane)
+			local tabs = window:mux_window():tabs()
+			local choices = {}
+			for i, tab in ipairs(tabs) do
+				local title = tab:get_title()
+				if not title or #title == 0 then
+					title = tab:active_pane():get_title()
+				end
+				table.insert(choices, {
+					id = tostring(i), -- 1-based index into `tabs`
+					label = string.format("%d: %s", i, title),
+				})
+			end
+			window:perform_action(
+				act.InputSelector({
+					title = "Search tabs",
+					fuzzy = true,
+					choices = choices,
+					-- Activate the mux tab object directly. Performing ActivateTab here
+					-- races with the InputSelector overlay teardown (which refocuses the
+					-- original tab), so the selection would not stick.
+					action = wezterm.action_callback(function(win, p, id)
+						if id then
+							tabs[tonumber(id)]:activate()
+						end
+					end),
+				}),
+				pane
+			)
+		end),
+	},
+	{
+		key = "s",
+		mods = "CMD|SHIFT",
+		action = wezterm.action_callback(function(win, pane)
+			resurrect.state_manager.save_state(resurrect.workspace_state.get_workspace_state())
+		end),
+	},
+	{
+		key = "o",
+		mods = "CMD|SHIFT",
+		action = wezterm.action_callback(function(win, pane)
+			resurrect.fuzzy_loader.fuzzy_load(win, pane, function(id, label)
+				local type = string.match(id, "^([^/]+)")
+				id = string.match(id, "([^/]+)$"):gsub("%..+$", "")
+				if type == "workspace" then
+					local state = resurrect.state_manager.load_state(id, "workspace")
+					resurrect.workspace_state.restore_workspace(state, { relative = true, restore_text = true })
+				end
+			end)
+		end),
+	},
+	{
+		key = "x",
+		mods = "CMD|SHIFT",
+		action = wezterm.action_callback(function(win, pane)
+			resurrect.fuzzy_loader.fuzzy_load(win, pane, function(id)
+				resurrect.state_manager.delete_state(id)
+			end, { title = "Delete State" })
+		end),
+	},
 }
 
 -- smart-splits: CTRL+hjkl to move between Neovim splits AND WezTerm panes,
