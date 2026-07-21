@@ -61,14 +61,14 @@ wezterm.on("update-status", function(window, pane)
 end)
 -- You can specify some parameters to influence the font selection;
 -- for example, this selects a Bold, Italic font variant.
-config.font = wezterm.font("Iosevka Nerd Font", {
+config.font = wezterm.font("IosevkaTerm Nerd Font", {
 	-- harfbuzz_features = { "calt=0", "clig=0", "liga=0" }, -- uncomment to disable ligatures
 })
 -- config.font = wezterm.font("Hurmit Nerd Font")
 -- config.font = wezterm.font("Monaspace Argon Light")
 -- config.font = wezterm.font("FiraCode Nerd Font Mono")
 --config.font = wezterm.font("SF-Mono-Nerd-Font")
-config.font_size = 22.0
+config.font_size = 24.0
 config.line_height = 1.2
 
 config.front_end = "WebGpu"

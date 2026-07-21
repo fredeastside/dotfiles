@@ -865,7 +865,7 @@ require('lazy').setup({
         'bash', 'c', 'csv', 'dockerfile', 'gitcommit', 'gitignore',
         'go', 'gomod', 'gosum', 'html', 'http', 'javascript', 'json',
         'lua', 'make', 'markdown', 'markdown_inline', 'php', 'proto',
-        'ruby', 'rust', 'sql', 'tmux', 'toml', 'tsx', 'typescript',
+        'ruby', 'rust', 'sql', 'toml', 'tsx', 'typescript',
         'vim', 'vimdoc', 'yaml',
       }
 

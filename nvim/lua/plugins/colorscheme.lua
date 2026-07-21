@@ -2,6 +2,13 @@ return {
   'rebelot/kanagawa.nvim',
   config = function()
     vim.cmd 'colorscheme kanagawa'
+    local function rm_italic(name)
+      local hl = vim.api.nvim_get_hl(0, { name = name })
+      if hl and hl.fg then
+        vim.api.nvim_set_hl(0, name, { fg = hl.fg })
+      end
+    end
+    rm_italic('Keyword')
   end,
 }
 -- return {
