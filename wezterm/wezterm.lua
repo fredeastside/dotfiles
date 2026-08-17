@@ -74,6 +74,13 @@ config.line_height = 1.0
 config.front_end = "WebGpu"
 config.scrollback_lines = 10000
 config.audible_bell = "Disabled"
+
+-- QuickSelect (CTRL+SHIFT+Space): the built-in patterns split a UUID on its
+-- hyphens, so label the whole thing instead.
+config.quick_select_patterns = {
+	"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+}
+
 config.inactive_pane_hsb = {
 	-- hue = 0.5,
 	saturation = 0.5,
