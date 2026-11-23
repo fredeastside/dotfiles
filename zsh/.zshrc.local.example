@@ -1,0 +1,6 @@
+# Copy to ~/.zshrc.local and fill in. Sourced last by ~/.zshrc, so anything
+# here overrides the tracked config. Keep work/machine-specific stuff here.
+
+# alias tdev='tsh kube login <dev-cluster>'
+# alias tin="tsh logout && tsh login --proxy=<proxy>:443 --auth=<connector>"
+# export GOPRIVATE=github.com/<org>/*
