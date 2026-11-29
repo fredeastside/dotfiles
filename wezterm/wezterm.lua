@@ -96,18 +96,16 @@ config.use_fancy_tab_bar = false
 
 --config.window_decorations = "RESIZE"
 config.window_decorations = "RESIZE|INTEGRATED_BUTTONS"
+-- Use the native macOS green-button fullscreen (vs WezTerm's own fullscreen).
+config.native_macos_fullscreen_mode = true
 config.window_padding = { left = "0.5cell", right = "0.5cell", top = "1cell", bottom = "0.5cell" }
 --config.window_background_opacity = 0.75
 --config.macos_window_background_blur = 10
 wezterm.on("gui-startup", function(cmd)
 	local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
-	-- Maximize to the current screen's usable area. The previous approach used
-	-- set_position + set_inner_size(screen.width, screen.height), which sizes the
-	-- *content* area to the full screen (titlebar then pushed off the top, buttons
-	-- unreachable) and on Retina applied pixel dims as points, making the window
-	-- oversized; it also pinned the window to whichever monitor was active at
-	-- launch, leaving it off-screen after switching to the laptop display.
-	window:gui_window():maximize()
+	-- Open in native macOS fullscreen. Use maximize() instead to fill the usable
+	-- area while keeping the menu bar and window buttons visible.
+	window:gui_window():toggle_fullscreen()
 
 	-- TEMP DEBUG: log the real screen geometry, window dpi, and post-maximize
 	-- window dimensions so we can determine the correct unit/scale for sizing.
