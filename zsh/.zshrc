@@ -5,13 +5,9 @@ DEFAULT_USER=$(whoami)
 export EDITOR=hx
 export VISUAL="$EDITOR"
 
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="dracula"
 
 plugins=(
     git
@@ -21,8 +17,6 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
-
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 # fzf: Ctrl+R fuzzy history, Ctrl+T file picker, Opt+C fuzzy cd
 source <(fzf --zsh)
