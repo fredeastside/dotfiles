@@ -7,7 +7,7 @@ export VISUAL="$EDITOR"
 
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="dracula"
+ZSH_THEME=""   # custom prompt below
 
 plugins=(
     git
@@ -17,6 +17,22 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
+
+# Prompt: Kanagawa palette (matches nvim kanagawa + wezterm "Kanagawa (Gogh)").
+# ❯ green on success / red on failure, blue cwd, violet git branch with
+# yellow staged (+) / unstaged (*) markers, grey clock on the right.
+setopt PROMPT_SUBST
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr '*'
+zstyle ':vcs_info:git:*' stagedstr '+'
+zstyle ':vcs_info:git:*' formats       '%F{#957FB8}%b%f%F{#E6C384}%u%c%f'
+zstyle ':vcs_info:git:*' actionformats '%F{#957FB8}%b|%a%f%F{#E6C384}%u%c%f'
+_vcs_precmd() { vcs_info }
+add-zsh-hook precmd _vcs_precmd
+
+PROMPT='%(?.%F{#76946A}❯.%F{#E46876}❯)%f %F{#7E9CD8}%~%f${vcs_info_msg_0_:+ ${vcs_info_msg_0_}} '
+RPROMPT='%F{#727169}%D{%H:%M}%f'
 
 # fzf: Ctrl+R fuzzy history, Ctrl+T file picker, Opt+C fuzzy cd
 source <(fzf --zsh)
