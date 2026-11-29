@@ -8,3 +8,18 @@
 # OrbStack
 # source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
+# nvm (opt-in; requires `brew install nvm`). Lazy-loads so shell startup stays
+# fast: the first call to nvm/node/npm/npx sources nvm.sh, then runs the binary.
+# NVM_DIR is set here for interactive shells; add it to ~/.zshenv too if you need
+# node in non-interactive shells (scripts, hooks, statusline).
+# export NVM_DIR="$HOME/.nvm"
+# _load_nvm() {
+#   unset -f nvm node npm npx 2>/dev/null
+#   [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
+#   [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+# }
+# for _cmd in nvm node npm npx; do
+#   eval "${_cmd}() { _load_nvm; command ${_cmd} \"\$@\"; }"
+# done
+# unset _cmd
+

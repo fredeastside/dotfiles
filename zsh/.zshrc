@@ -39,6 +39,7 @@ HISTSIZE=100000
 SAVEHIST=100000
 setopt HIST_IGNORE_ALL_DUPS
 
+alias ls='gls --color=auto'
 alias vim="nvim"
 alias cat='bat --paging=never'
 alias dps='docker ps --format "table{{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Ports}}"'
@@ -88,22 +89,6 @@ export GOBIN=$GOPATH/bin
 export GOROOT="/opt/homebrew/opt/go/libexec" # hardcoded; avoids slow `brew --prefix` on every shell
 export PATH=$GOPATH/bin:$PATH
 export PATH=$PATH:$GOROOT/bin
-
-# Lazy-load nvm: sourcing nvm.sh eagerly cost ~1.1s per shell. NVM_DIR and the
-# node bin on PATH are set in .zshenv so non-interactive shells (scripts, hooks,
-# Claude Code statusline) get node too — .zshrc is interactive-only.
-# Here we add the `nvm` command + version-switch shims for interactive use: the
-# first call sources nvm.sh, then re-runs the real binary. `command` is what runs
-# it — that bypasses the function, so the shim can never recurse into itself.
-_load_nvm() {
-  unset -f nvm node npm npx 2>/dev/null
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
-}
-for _cmd in nvm node npm npx; do
-  eval "${_cmd}() { _load_nvm; command ${_cmd} \"\$@\"; }"
-done
-unset _cmd
 alias lzd='lazydocker'
 
 export XDG_CONFIG_HOME="$HOME/.config"

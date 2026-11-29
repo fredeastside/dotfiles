@@ -9,7 +9,8 @@ brew "fd"
 brew "bat"
 brew "zoxide"
 brew "direnv"
-brew "nvm"
+brew "coreutils"   # gls --color=auto
+brew "node"
 brew "go"
 
 # Editors
