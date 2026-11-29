@@ -4,3 +4,7 @@
 # alias tdev='tsh kube login <dev-cluster>'
 # alias tin="tsh logout && tsh login --proxy=<proxy>:443 --auth=<connector>"
 # export GOPRIVATE=github.com/<org>/*
+
+# OrbStack
+# source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+

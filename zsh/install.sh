@@ -22,7 +22,7 @@ clone https://github.com/zsh-users/zsh-autosuggestions "$ZSH_CUSTOM/plugins/zsh-
 clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 clone https://github.com/romkatv/powerlevel10k "$ZSH_CUSTOM/themes/powerlevel10k"
 
-for f in .zshrc .p10k.zsh; do
+for f in .zshenv .zprofile .zshrc .p10k.zsh; do
 	[[ -e "$HOME/$f" && ! -L "$HOME/$f" ]] && mv "$HOME/$f" "$HOME/$f.bak"
 	ln -sfn "$DOTFILES/zsh/$f" "$HOME/$f"
 done
