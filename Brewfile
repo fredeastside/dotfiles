@@ -28,9 +28,8 @@ brew "kubernetes-cli"
 
 # Terminal
 brew "tmux"
-cask "ghostty"
 cask "wezterm"
 
-# Fonts used by ghostty/wezterm configs
+# Fonts used by wezterm configs
 cask "font-fira-code-nerd-font"
 cask "font-iosevka-term-nerd-font"
